@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Us - Blossom Bouquet Shop</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background:antiquewhite;
+    color: #4a4a4a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100vw;
+    max-width: 100%;
+    background: #d0124f;
+    padding: 20px 20px;
+    box-shadow: 0 6px 30px rgba(208,18,79,0.25);
+    text-align: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    box-sizing: border-box;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 5em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+  }
+  header p {
+    margin-top: 15px;
+    font-size: 2rem;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+  }
+  .container {
+    background:whitesmoke;
+    max-width: 500px;
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(208,18,79,0.15);
+    margin-bottom: 40px;
+    box-sizing: border-box;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #a52b50;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border: 2px solid #d0124f;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    border-radius: 18px;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus {
+    border-color: #d0124f;
+    box-shadow: 0 0 8px rgba(208,18,79,0.21);
+  }
+  .error {
+    color: #d0124f;
+    font-size: 0.875rem;
+    margin-top: -8px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  button {
+    width: 100%;
+    padding: 15px 0;
+    background: #d0124f;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+  }
+  button:hover {
+    background-color: #d0124f;
+  }
+  #confirmationPopup {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+  }
+  #popupContent {
+    background: #fff5f8;
+    margin: 12% auto;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(208,18,79,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #d0124f;
+  }
+  #popupContent h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #d0124f;
+    margin-bottom: 10px;
+  }
+  #popupContent p {
+    margin: 20px 0 25px;
+    font-size: 1.1rem;
+  }
+  #closePopupBtn {
+    background: #d0124f;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  #closePopupBtn:hover {
+    background-color: #d0124f;
+  }
+
+
+  
+</style>
+</head>
+<body>
+
+<header>
+  
+  <h1>Contact Us</h1>
+  <p>We'd love to hear from you! Please fill out the form below.</p>
+  </header><br><br>
+
+<div class="container">
+  <form id="contactForm" novalidate>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" />
+    <div class="error" id="nameError">Name must be at least 3 characters.</div>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" />
+    <div class="error" id="emailError">Please enter a valid email address.</div>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your 10 digit phone number" />
+    <div class="error" id="phoneError">Phone number must be exactly 10 digits.</div>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Your message"></textarea>
+    <div class="error" id="messageError">Message must be at least 5 characters.</div>
+
+    <button type="submit">Send Message</button>
+  </form>
+  
+</div>
+<a style="text-decoration: none; color:#d0124f" href="home.html">Back to home</a>
+<div id="confirmationPopup">
+  <div id="popupContent">
+    <h2>Thank You!</h2>
+    <p>Your message has been sent. We'll get in touch with you soon!</p>
+    <button id="closePopupBtn">Close</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const messageInput = document.getElementById('message');
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const phoneError = document.getElementById('phoneError');
+  const messageError = document.getElementById('messageError');
+  const popup = document.getElementById('confirmationPopup');
+  const closePopupBtn = document.getElementById('closePopupBtn');
+  function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+  function isValidPhone(phone) { return /^\d{10}$/.test(phone); }
+  function validateName() {
+    if (nameInput.value.trim().length < 3) { nameError.style.display = 'block'; return false; }
+    nameError.style.display = 'none'; return true;
+  }
+  function validateEmail() {
+    if (!isValidEmail(emailInput.value.trim())) { emailError.style.display = 'block'; return false; }
+    emailError.style.display = 'none'; return true;
+  }
+  function validatePhone() {
+    if (!isValidPhone(phoneInput.value.trim())) { phoneError.style.display = 'block'; return false; }
+    phoneError.style.display = 'none'; return true;
+  }
+  function validateMessage() {
+    if (messageInput.value.trim().length < 5) { messageError.style.display = 'block'; return false; }
+    messageError.style.display = 'none'; return true;
+  }
+  nameInput.addEventListener('input', validateName);
+  emailInput.addEventListener('input', validateEmail);
+  phoneInput.addEventListener('input', validatePhone);
+  messageInput.addEventListener('input', validateMessage);
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let validName = validateName();
+    let validEmail = validateEmail();
+    let validPhone = validatePhone();
+    let validMessage = validateMessage();
+    if (validName && validEmail && validPhone && validMessage) {
+      popup.style.display = 'block';
+      form.reset();
+    } else {
+      let missingFields = [];
+      if (!validName) missingFields.push('Name');
+      if (!validEmail) missingFields.push('Email');
+      if (!validPhone) missingFields.push('Phone');
+      if (!validMessage) missingFields.push('Message');
+      alert('Please correct the following fields: ' + missingFields.join(', '));
+      popup.style.display = 'none';
+    }
+  });
+  closePopupBtn.addEventListener('click', () => { popup.style.display = 'none'; });
+  window.addEventListener('click', e => {
+    if (e.target === popup) { popup.style.display = 'none'; }
+  });
+
+ 
+  
+</script>
+</body>
+</html>

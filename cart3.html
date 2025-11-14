@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cart</title>
+  <style>
+    body { font-family:'Poppins',sans-serif; background:antiquewhite; margin:0; }
+    header { background:#d0124f; color:white; text-align:center; padding:20px; font-size:5em; font-family: 'Playfair Display', serif; text-transform: uppercase; }
+    .container { padding:2rem; }
+    table { width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; }
+    th, td { padding:12px; text-align:center; border-bottom:1px solid #eee; }
+    th { background:#f7d3e0; color:#d0124f; }
+    td img { width:80px; border-radius:8px; }
+    .remove-btn {
+      background:#d0124f; color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer;
+    }
+    .remove-btn:hover { background:#a00d3c; }
+    .total { text-align:right; margin-top:20px; font-weight:bold; font-size:1.2rem; color:#d0124f; }
+    .pay-btn {
+      background:#d0124f; color:white; border:none; padding:12px 25px; border-radius:8px; font-size:1rem;
+      float:right; cursor:pointer;
+    }
+    .pay-btn:hover { background:#a00d3c; }
+
+     .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding:  10px 24px;
+    background: white;
+    color: #d0124f;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(208,18,79,0.16);
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #ffeaf1;
+  }
+
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="goBack()">Back</button>
+  <header>Your Cart</header>
+  <div class="container">
+    <table id="cartTable">
+      <thead>
+        <tr><th>Image</th><th>Item</th><th>Price</th><th>Remove</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="total" id="totalAmount"></div>
+    <button class="pay-btn" onclick="proceedToPayment()">Proceed to Payment</button>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const tbody = document.querySelector("#cartTable tbody");
+    const totalAmount = document.getElementById("totalAmount");
+
+    function renderCart() {
+      tbody.innerHTML = "";
+      let total = 0;
+      if (cart.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="font-weight:bold; color:#d0124f;">Your cart is empty.</td></tr>`;
+        totalAmount.textContent = "";
+        return;
+      }
+      cart.forEach((item, i) => {
+        total += item.price;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><img src="${item.img}" alt="${item.title}"></td>
+          <td>${item.title}</td>
+          <td>₹${item.price}</td>
+          <td><button class="remove-btn" onclick="removeItem(${i})">Remove</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+      totalAmount.textContent = `Total: ₹${total}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function proceedToPayment() {
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add items to proceed.");
+        return;
+      }
+      localStorage.setItem("buyNow", JSON.stringify(cart));
+      localStorage.removeItem("cart");
+      window.location.href = "payment3.html";  // Your payment page
+    }
+
+    renderCart();
+
+    function goBack() {
+    window.history.back();
+  }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<html>
+<head><title>about.html</title>
+    <style>
+        .header{
+                    background: #d0124f; 
+                    color: white; 
+                    padding: 20px 20px; 
+                    text-transform: uppercase;
+                    text-align: center;
+                    font-size: 28px; 
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-shadow: 0 5px 18px rgba(208,18,79,0.6);
+                  }
+        .container{ 
+                   max-width: 1200px; 
+                   margin: 30px auto; 
+                   padding: 20px;
+                   font-family: 'Playfair Display', serif;
+                  }          
+        .bouquet-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+        
+        .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 24px;
+    background: white;
+    color: #d0124f;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(208,18,79,0.16);
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #ffeaf1;
+  }
+        
+        div   {
+                display:flex; 
+                flex-wrap:wrap; 
+                justify-content:center; 
+                align-items:center;
+              }
+        div #1{
+               flex:1; 
+               min-width:250px; 
+               padding:10px
+              }         
+        p{
+           font-size:1.15rem; 
+           color:#444; 
+         }
+        div #2{
+               margin-top:45px; 
+               display:flex; 
+               justify-content:center;
+              } 
+        img{
+               width:1000px; 
+               height:500; 
+               border-radius:15px; 
+               margin:15px; 
+             } 
+        img #1{
+                width:220px; 
+                height:auto; 
+                border-radius:10px; 
+                margin:10px; 
+               }
+        img #2{
+                width:220px; 
+                height:auto; 
+                border-radius:10px; 
+                margin:10px; 
+               }                                   
+    </style>
+</head>
+<body background="C:\Users\NEW\Desktop\generated-image.png" style="background-repeat: no-repeat;background-size: cover;">
+    <div class="header">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <h1>About Us</h1><br>
+    </div>    
+  <div class="container">
+    <div>
+      <img src="file:\\\C:\Users\NEW\Downloads\customer.jpg" alt=bouquet Shop">
+      <div>
+        <p style="font-family: 'Playfair Display', serif; font-weight: 300;font-size:28px;">
+          Welcome to Petal Paradise, your trusted bouquet experts since 2010. Our passion blooms in every arrangement, whether it’s vibrant tulips or classic roses.<br>
+          We believe flowers spread happiness and transform moments—from birthdays to weddings, or a simple gesture of love.<br>
+        </p><br>
+        <p style=" font-family:'Playfair Display', serif;font-size:28px;">
+          <center><span style="text-transform: uppercase;font-size:35px;font-weight:500px;" ><b>What sets us apart?</b></span></center><br>
+          <p style=" font-family:'Playfair Display', serif;font-size:28px;"><b>Freshness guaranteed, eco-friendly wrapping</b> and <span style="color: #d0124f;"> delivery across the city.</span> Our handcrafted bouquets are made by skilled florists, combining creativity with care. Supporting local growers and sustainable practices is our promise.<br></p>
+        </p><br>
+        <p style="font-size:28px;color: #d0124f;">
+          Meet our team-->creatives who love to see smiles bloom!!!<br>
+                Visit our shop or order online... <br>
+          Every bouquet delivers not just flowers, but joy!!!<br>
+        </p><br>
+      </div>
+    </div>        
+ </div>
+ <script>
+  function goBack() {
+    window.history.back();
+  }
+</script>
+
+</body>
+</html>

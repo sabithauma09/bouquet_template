@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Orders</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family:'Montserrat', sans-serif;
+      background: antiquewhite;
+      margin:0; padding:0;
+    }
+      header {
+      background-color: #d0124f;
+      color: white;
+      padding: 15px 15px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5em;
+      text-transform: uppercase;
+    }
+    main {
+      padding: 2rem;
+    }
+    h2 {
+      text-align:center;
+      color:#d0124f;
+      margin-bottom:2rem;
+      font-size:2rem;
+    }
+    .order-container {
+      display:flex;
+      flex-wrap: wrap;
+      gap:2rem;
+      justify-content:center;
+    }
+    .order-card {
+      background:#fff;
+      padding:16px;
+      border-radius:12px;
+      width:200px;
+      text-align:center;
+      box-shadow:0 2px 8px #eee;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .order-card:hover {
+      transform: translateY(-5px);
+    }
+    .order-card img {
+      width:180px;
+      height:180px;
+      border-radius:10px;
+      object-fit:cover;
+    }
+    .order-card div {
+      margin:5px 0;
+      font-weight:bold;
+    }
+    .cancel-btn {
+      padding: 8px 16px;
+      background: #d0124f;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 8px;
+      transition: background 0.3s ease;
+    }
+    .cancel-btn:hover {
+      background: #a52b50;
+    }
+    
+        .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding:  10px 24px;
+    background: white;
+    color: #d0124f;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(208,18,79,0.16);
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #ffeaf1;
+  }
+  
+  </style>
+</head>
+<body>
+  <header>
+    <button class="back-btn" onclick="goBack()">Back</button>
+    <h1>My Orders</h1>
+  </header>
+  <main>
+    <div class="order-container" id="order-container"></div>
+  </main>
+
+  <script>
+    // Load completed orders stored in "orders" localStorage
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const container = document.getElementById('order-container');
+
+    function renderOrders() {
+      container.innerHTML = '';
+      if (orders.length === 0) {
+        container.innerHTML = "<p style='text-align:center;font-weight:bold;color:#d0124f;'>You have no completed orders.</p>";
+        return;
+      }
+      orders.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <div>${item.title}</div>
+          <div>₹${item.price}</div>
+          <button class="cancel-btn" onclick="cancelOrder(${index})">Cancel</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function cancelOrder(index) {
+      if (confirm("Are you sure you want to cancel this order?")) {
+        orders.splice(index, 1);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        renderOrders();
+      }
+    }
+
+    // Call render on page load
+    renderOrders();
+
+     function goBack() {
+    window.history.back();
+  }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+
+<html>
+<head>
+    <title>Bouquet Categories - BloomBouquets</title>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background:white;
+            margin: 0;
+            font-size:1rem;
+            padding: 0;
+        }
+        .header {
+                  background: #d0124f; 
+                  color: white; 
+                  padding: 60px 20px 60px 20px; 
+                  text-align: center; 
+                  font-size: 5em;
+                  font-weight: bold;
+                  font-family: 'Playfair Display', serif;
+                  text-transform: uppercase;
+                 }
+        .container { 
+                     max-width: 1200px; 
+                     margin: 30px auto; 
+                     padding: 20px; 
+                     background-color: antiquewhite;
+                   }
+          .category-block { margin-bottom: 35px;}                  
+        
+        .category-title {
+            font-size:28px;
+            font-weight:bolder;
+            color: #eb2468;
+            margin-bottom:8px;
+            text-align: center;
+        }
+        .bouquet-grid {
+                         display: flex; 
+                         flex-wrap: wrap; 
+                         gap: 30px; 
+                         justify-content: center; 
+                         background: rgba(255, 255, 255, 0.705)smoke;
+             
+                      }
+        .bouquet-card {
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.1s;
+            background:rgba(255, 255, 255, 0.76);
+            border-radius: 10px;
+            box-shadow:0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.1s;   
+        }
+        .bouquet-card:hover { transform: scale(1.03); }
+        .bouquet-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .bouquet-name {
+            font-weight: bold;
+            color: #2b2b2b;
+            text-align: center;
+        }
+        .bouquet-price {
+            color: #d0124f;
+            font-weight: bold;
+            font-size: 1.14em;
+            text-align: center;
+        }
+        .bouquet-extras {
+            color:black;
+            font-size: 0.98em;
+            text-align: center;
+        }
+
+    .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding:  10px 24px;
+    background: white;
+    color: #d0124f;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(208,18,79,0.16);
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #ffeaf1;
+  }
+        
+    </style>
+</head>
+<body>
+
+<div class="header">
+     <button class="back-btn" onclick="goBack()">Back</button>
+     Our categories
+</div>
+<div class="container">
+
+<div class="categories-section">
+
+    <div class="category-block">
+        <div class="category-title">Wrapping Paper Bouquets</div>
+        <div class="bouquet-grid">
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/paper-wrapped-bouquet.webp" alt="Rose Bouquet">
+                <div class="bouquet-name">simple paper wrap</div>
+                <div class="bouquet-price">₹ 399</div>
+                <div class="bouquet-extras">Free greeting card, eco-friendly wrapping.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\reuse.jpg" alt="reuseable wrap">
+                <div class="bouquet-name">reuseable paper wrap</div>
+                <div class="bouquet-price">₹ 899</div>
+                <div class="bouquet-extras">Reusable paper wrap, biodegradable ribbon.</div>
+            </div>
+             <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\thick.jpg" alt="thick & protective wrap">
+                <div class="bouquet-name">thick & protective paper wrap</div>
+                <div class="bouquet-price">₹ 399</div>
+                <div class="bouquet-extras">thick  paper wrap, biodegradable ribbon.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\whitepaper.jpg" alt="transparent & protective wrap">
+                <div class="bouquet-name">transparent & protective paper wrap</div>
+                <div class="bouquet-price">₹ 499</div>
+                <div class="bouquet-extras">thick  paper wrap, biodegradable ribbon.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\newspaper.jpg" alt=" vintage look paper wrap">
+                <div class="bouquet-name">vintage look paper wrap</div>
+                <div class="bouquet-price">₹ 299</div>
+                <div class="bouquet-extras">thick vintage look paper wrap, use & throw paper ribbon.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/flower-gift-wrapping-paper_71c9220d-9ab9-4203-a46f-73930963a780_1024x1024.webp" alt=" colorful paper wrap">
+                <div class="bouquet-name">colorful paper wrap</div>
+                <div class="bouquet-price">₹ 299</div>
+                <div class="bouquet-extras">color  paper wrap, silky cloth ribbon.</div>
+            </div>
+            </div>
+        </div>
+    </div>
+    <div class="category-block">
+        <div class="category-title">Cloth Wrapped Bouquets</div>
+             <div class="bouquet-grid">
+                <div class="bouquet-card">
+                    <img src="C:\Users\NEW\Downloads\IMG_2328-1-scaled.jpeg" alt="tunic Bouquet">
+                    <div class="bouquet-name">tunic cloth wrap </div>
+                    <div class="bouquet-price">₹ 899</div>
+                    <div class="bouquet-details">thick & protective cloth wrap</div>
+                    <div class="bouquet-extras">Complimentary vase cleaning cloth.</div>
+               </div>
+               <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\net cloth.jpg" alt="net Bouquet">
+                <div class="bouquet-name">Net Cloth Wrap</div>
+                <div class="bouquet-price">₹ 699</div>
+                <div class="bouquet-details">luxurious net cloth wrap with transparent & elegant look.</div>
+                <div class="bouquet-extras">net cloth wrap can be reused for gifts.</div>
+               </div>
+               <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\silk cloth.jpg" alt="silk Bouquet">
+                <div class="bouquet-name">silk Cloth Wrap</div>
+                <div class="bouquet-price">₹ 699</div>
+                <div class="bouquet-details">elegant silk cloth wrap with transparent & elegant look.</div>
+                <div class="bouquet-extras">silk cloth wrap can be reused for gifts.</div>
+               </div>
+               <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/O1CN012F2ukx2K85aaVOZaa__2208320069511.webp" alt="brown rough  Bouquet">
+                <div class="bouquet-name">Rough Cloth Wrap</div>
+                <div class="bouquet-price">₹ 599</div>
+                <div class="bouquet-details">Brown rough cloth wrap with transparent & elegant look.</div>
+                <div class="bouquet-extras">Rough cloth wrap can be reused for gifts.</div>
+               </div>
+               <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\67deb6c3-b137-50e2-95c8-31f1b8543917.jpg" alt="sweat  Bouquet">
+                <div class="bouquet-name">Sweater Cloth Wrap</div>
+                <div class="bouquet-price">₹ 599</div>
+                <div class="bouquet-details">sweater cloth wrap with thick & elegant look.</div>
+                <div class="bouquet-extras">Sweater cloth wrap can be reused for gifts.</div>
+               </div>
+               <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/Frosted-Gift-Packaging-Mesh-Fabric-Tulle-Roll-Party-Decoration-DIY-Material-Bouquet-Lining-Packaging-Mesh-50cmx5yard_9f24eec6-ec27-4390-af54-8768163f86f8_450x.webp" alt="double Cloth Bouquet">
+                <div class="bouquet-name">Double Cloth Wrap</div>
+                <div class="bouquet-price">₹ 799</div>
+                <div class="bouquet-details">Double cloth wrap with thick & elegant look.</div>
+                <div class="bouquet-extras">Double cloth wrap can be reused for gifts.</div>
+               </div>
+            </div>
+        </div>
+
+
+    <div class="category-block">
+        <div class="category-title">Ribbon-Tied Bouquets</div>
+        <div class="bouquet-grid">
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\sandal rippon.jpg" alt="full covered rippon">
+                <div class="bouquet-name">Full Covered Rippon</div>
+                <div class="bouquet-price">₹ 765</div>
+                <div class="bouquet-details">Assorted flowers gathered, tied only with decorative ribbon.</div>
+                <div class="bouquet-extras">Full Covered Rippon</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\thin rippon.jpg" alt="thin Ribbon">
+                <div class="bouquet-name">Thin Rippon</div>
+                <div class="bouquet-price">₹ 999</div>
+                <div class="bouquet-details"> tiny flowers, tied with gold chiffon ribbon. No wrapping.</div>
+                <div class="bouquet-extras">Optional message tag.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Desktop\html project\Downloads\simple.jpg" alt="Blue Ribbon">
+                <div class="bouquet-name">Pink Rippon</div>
+                <div class="bouquet-price">₹699</div>
+                <div class="bouquet-details"> tiny flowers, tied with gold chiffon ribbon. No wrapping.</div>
+                <div class="bouquet-extras">Optional message tag.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\blue1.jpg" alt="Blue Ribbon">
+                <div class="bouquet-name">Blue Rippon</div>
+                <div class="bouquet-price">₹699</div>
+                <div class="bouquet-details"> tiny flowers, tied with gold chiffon ribbon. No wrapping.</div>
+                <div class="bouquet-extras">Optional message tag.</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-block">
+        <div class="category-title">Bouquets in Metal Vases</div>
+        <div class="bouquet-grid">
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/lavender.webp" alt="Mason Jar Bouquet">
+                <div class="bouquet-name">Rustic Mason Jar Florals</div>
+                <div class="bouquet-price">₹ 1845</div>
+                <div class="bouquet-details">Colorful wildflowers arranged in a reusable metal mason jar vase.</div>
+                <div class="bouquet-extras">Metal vase is dishwasher-safe.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/LM-WeddingD1.webp" alt="Elegant Peonies">
+                <div class="bouquet-name">Peonies in Silver Vase</div>
+                <div class="bouquet-price">₹ 2110</div>
+                <div class="bouquet-details">10 peonies professionally arranged in a designer silver metal vase.</div>
+                <div class="bouquet-extras">Gift wrapping for vase available.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="C:\Users\NEW\Downloads\blue.jpg" alt="gold vases">
+                <div class="bouquet-name">gold Vase</div>
+                <div class="bouquet-price">₹ 2300</div>
+                <div class="bouquet-details"> professionally arranged in a designer silver metal vase.</div>
+                <div class="bouquet-extras">Gift wrapping for vase available.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/height.webp" alt="golden height vases">
+                <div class="bouquet-name">golden height Vase</div>
+                <div class="bouquet-price">₹ 2500</div>
+                <div class="bouquet-details"> professionally arranged in a designer silver metal vase.</div>
+                <div class="bouquet-extras">Gift wrapping for vase available.</div>
+            </div>
+            <div class="bouquet-card">
+                <img src="file:///C:/Users/NEW/Downloads/Light-&-Living-Kavandu-Metal-Vase~94D994FRSP.webp" alt="sandal height vases">
+                <div class="bouquet-name">sandal height Vase</div>
+                <div class="bouquet-price">₹ 3599</div>
+                <div class="bouquet-details"> professionally arranged in a designer silver metal vase.</div>
+                <div class="bouquet-extras">Gift wrapping for vase available.</div>
+            </div>
+
+        </div>
+        <p style="color: #d0124f;font-size:x-large;text-align: center;">customised metal vases also available...!!!</p>
+    </div><br><br>
+   </div>
+</div>
+</div>
+<script>
+
+  function goBack() {
+    window.history.back();
+  }
+</script>
+</body>
+</html>
+
+   

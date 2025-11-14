@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Gateway - Pink Theme</title>
+  <style>
+    body {
+      margin: 0;
+      font-family:'Montserrat', sans-serif;;
+      background:antiquewhite;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      background: #d0124f;
+      color: white;
+      padding: 20px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    header h1 { margin: 0; font-size: 4.5em;font-family: 'Playfair Display', serif;text-transform: uppercase; }
+    header p { margin: 5px 0 0; font-size: 2em;font-family: 'Playfair Display', serif; }
+
+    .container {
+      background: whitesmoke;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    label { font-weight: bold; display: block; margin-top: 15px; color: #d6336c; }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #d0124f;
+      font-size: 15px;
+    }
+    .methods {
+      margin: 20px 0;
+      font-size: 1em;
+    }
+    .methods input { margin-right: 6px; }
+    .checkboxes {
+      margin-top: 15px;
+      font-size: 0.95em;
+    }
+    .checkboxes label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .checkboxes input { margin-right: 8px; accent-color: #d0124f; }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #d0124f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #d0124f; }
+    .popup {
+      display: none;
+      position: fixed;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 192, 203, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 350px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .popup-content h2 { color: #d0124f; }
+    .popup-content button {
+      background: #d0124f;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    .popup-content button:hover { background: #d0124f; }
+    
+
+  </style>
+</head>
+<body>
+
+<header>
+   
+  <h1>Secure Payment</h1>
+  <p>Complete your purchase safely</p>
+</header>
+
+<div class="container">
+  <form id="payForm">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your full name">
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" placeholder="10-digit phone number">
+
+    <div class="methods">
+      <input type="radio" id="upi" name="method" value="upi" checked>
+      <label for="upi">UPI (Paytm / GPay)</label><br>
+      <input type="radio" id="card" name="method" value="card">
+      <label for="card">Credit Card</label>
+    </div>
+
+    <div id="upiBox">
+      <label>UPI ID</label>
+      <input type="text" id="upiId" placeholder="example@upi">
+    </div>
+
+    <div id="cardBox" style="display:none;">
+      <label>Card Number</label>
+      <input type="text" id="cardNum" maxlength="16" placeholder="16 digits">
+
+      <label>CVV</label>
+      <input type="password" id="cvv" maxlength="3" placeholder="3 digits">
+    </div>
+
+    <div class="checkboxes">
+      <label><input type="checkbox" id="terms"> I agree to the Terms & Conditions</label>
+      <label><input type="checkbox" id="save"> Save payment details for next time</label>
+    </div>
+
+    <button type="submit">Pay Now</button>
+  </form>
+</div>
+
+<a style="text-decoration: none;color:#d0124f;" href="home.html">Back to home</a>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2 id="popupMsg"></h2>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+ 
+ const upiRadio = document.getElementById("upi");
+const cardRadio = document.getElementById("card");
+const upiBox = document.getElementById("upiBox");
+const cardBox = document.getElementById("cardBox");
+
+function showMethod() {
+  upiBox.style.display = upiRadio.checked ? "block" : "none";
+  cardBox.style.display = cardRadio.checked ? "block" : "none";
+}
+upiRadio.addEventListener("change", showMethod);
+cardRadio.addEventListener("change", showMethod);
+showMethod();
+
+function showPopup(msg) {
+  document.getElementById("popupMsg").innerText = msg;
+  document.getElementById("popup").style.display = "flex";
+}
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// ✅ Store completed bouquets into orders
+function storeOrder() {
+  let purchasedItems = JSON.parse(localStorage.getItem("buyNow")) || [];
+
+  if (purchasedItems.length === 0) {
+    console.warn("No items in temporary buyNow storage.");
+    return;
+  }
+
+  // Retrieve existing orders, merge and save back
+  let allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+  allOrders = allOrders.concat(purchasedItems);
+  localStorage.setItem("orders", JSON.stringify(allOrders));
+
+  // Clear temp carts after successful payment
+  localStorage.removeItem("buyNow");
+  localStorage.removeItem("cart");
+  console.log("Bouquet orders saved to My Orders successfully!");
+}
+
+document.getElementById("payForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let terms = document.getElementById("terms").checked;
+
+  if (name.length < 3) {
+    alert("Name must be at least 3 characters.");
+    return;
+  }
+  if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+    alert("Enter a valid email.");
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    alert("Phone must be 10 digits.");
+    return;
+  }
+  if (!terms) {
+    alert("You must agree to Terms & Conditions.");
+    return;
+  }
+
+  if (upiRadio.checked) {
+    let upiId = document.getElementById("upiId").value.trim();
+    if (upiId.length < 5 || !upiId.includes("@")) {
+      alert("Enter a valid UPI ID.");
+      return;
+    }
+    showPopup("🎉 UPI Payment Successful via " + upiId);
+    storeOrder();
+  }
+
+  if (cardRadio.checked) {
+    let card = document.getElementById("cardNum").value.trim();
+    let cvv = document.getElementById("cvv").value.trim();
+    if (!/^\d{16}$/.test(card)) {
+      alert("Invalid card number.");
+      return;
+    }
+    if (!/^\d{3}$/.test(cvv)) {
+      alert("CVV must be 3 digits.");
+      return;
+    }
+    showPopup("🎉 Credit Card Payment Successful!");
+    storeOrder();
+  }
+
+  // Reset form and current method
+  document.getElementById("payForm").reset();
+  showMethod();
+});
+
+</script>
+
+</body>
+</html>
